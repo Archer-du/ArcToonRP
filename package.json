@@ -1,0 +1,33 @@
+{
+  "name": "com.arctoon.rendering.universal",
+  "displayName": "ArcToon for URP",
+  "version": "0.1.0-preview.1",
+  "unity": "6000.3",
+  "description": "Stylized toon rendering features, shaders, and declarative ShaderGUI for the Universal Render Pipeline.",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Archer_du",
+    "email": "dupengche@gmail.com"
+  },
+  "keywords": [
+    "urp",
+    "toon",
+    "cel-shading",
+    "npr",
+    "rendering",
+    "shader"
+  ],
+  "documentationUrl": "https://github.com/Archer-du/ArcToonRP/blob/main/README.md",
+  "changelogUrl": "https://github.com/Archer-du/ArcToonRP/blob/main/CHANGELOG.md",
+  "dependencies": {
+    "com.unity.render-pipelines.core": "17.3.0",
+    "com.unity.render-pipelines.universal": "17.3.0"
+  },
+  "samples": [
+    {
+      "displayName": "Clukay Studio",
+      "description": "Demo scene with Clukay character prefab, configured toon materials, recommended PC_Renderer and ArcToonPostProcessProfile, and interactive studio camera/animation controls.",
+      "path": "Samples~/Clukay"
+    }
+  ]
+}
