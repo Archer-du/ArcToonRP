@@ -54,6 +54,11 @@ ScreenSpaceRim SampleScreenSpaceRim(Fragment fragment, Surface surface)
 
 float3 EvaluateScreenSpaceRim(ScreenSpaceRim rim, Surface surface, float3 lightDirectionWS)
 {
+    if (rim.factor <= 0.0)
+    {
+        return 0.0;
+    }
+
     float3 lightDirVS = SafeNormalize(TransformWorldToViewDir(lightDirectionWS));
     float3 lightDirHVS = SafeNormalize(float3(lightDirVS.x, lightDirVS.y, 0.0));
     float NdotLFactor = dot(rim.normalHVS, lightDirHVS) * 0.5 + 0.5;

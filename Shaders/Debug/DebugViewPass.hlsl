@@ -75,7 +75,7 @@ float4 DebugViewFragment(Varyings input, bool isFrontFace : SV_IsFrontFace) : SV
         uint activeCount = 0u;
         FOR_EACH_CLUSTER_ADDITIONAL_LIGHT_BEGIN(normalizedScreenUV, surface.positionWS)
             Light light = GetClusterAdditionalLightUnshadowed(lightIndex, surface.positionWS);
-            if (IsAdditionalLightLayerMatching(light.layerMask, surface.renderingLayerMask) &&
+            if (IsLightLayerMatching(light.layerMask, surface.renderingLayerMask) &&
                 light.distanceAttenuation > 0.0 && any(light.color > 0.0))
             {
                 activeCount++;
@@ -90,7 +90,7 @@ float4 DebugViewFragment(Varyings input, bool isFrontFace : SV_IsFrontFace) : SV
         float3 diffuseSum = float3(0.0, 0.0, 0.0);
         FOR_EACH_CLUSTER_ADDITIONAL_LIGHT_BEGIN(normalizedScreenUV, surface.positionWS)
             Light light = GetClusterAdditionalLight(lightIndex, surface.positionWS, half4(1.0, 1.0, 1.0, 1.0));
-            if (IsAdditionalLightLayerMatching(light.layerMask, surface.renderingLayerMask))
+            if (IsLightLayerMatching(light.layerMask, surface.renderingLayerMask))
             {
                 float NdotL = saturate(dot(surface.normalWS, light.direction));
                 diffuseSum += light.color * (NdotL * light.distanceAttenuation * light.shadowAttenuation);

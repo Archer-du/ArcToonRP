@@ -8,15 +8,7 @@
 
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RealtimeLights.hlsl"
-
-bool IsAdditionalLightLayerMatching(uint lightLayerMask, uint meshRenderingLayers)
-{
-    #ifdef _LIGHT_LAYERS
-        return IsMatchingLightLayer(lightLayerMask, meshRenderingLayers);
-    #else
-        return true;
-    #endif
-}
+#include "Packages/com.arctoon.rendering.universal/ShaderLibrary/Light/LightType.hlsl"
 
 // Evaluates a single URP additional light by absolute buffer index with realtime shadow attenuation.
 Light GetClusterAdditionalLight(uint lightIndex, float3 positionWS, half4 shadowMask)

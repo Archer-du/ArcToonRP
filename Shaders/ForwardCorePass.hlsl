@@ -12,7 +12,7 @@ float3 ToonComputeLighting(Surface surface, InputConfig config, BRDF brdf, GI gi
 {
     float3 finalColor = IndirectBRDF(surface, brdf, gi.diffuse, gi.specular);
     ToonLight mainLight = GetToonMainLight(surface, gi);
-    if (HasMainLight(mainLight) && IsLightLayerMatching(mainLight.renderingLayerMask, surface.renderingLayerMask))
+    if (mainLight.IsValid() && IsLightLayerMatching(mainLight.renderingLayerMask, surface.renderingLayerMask))
     {
         ScreenSpaceRim rim = SampleScreenSpaceRim(config.fragment, surface);
         finalColor += GetLighting(surface, config.fragment, brdf, mainLight, rim);

@@ -18,20 +18,6 @@ float3 GetMainLightDirection()
     return SafeNormalize(_MainLightPosition.xyz);
 }
 
-bool IsLightLayerMatching(uint lightLayerMask, uint meshRenderingLayers)
-{
-    #ifdef _LIGHT_LAYERS
-        return IsMatchingLightLayer(lightLayerMask, meshRenderingLayers);
-    #else
-        return true;
-    #endif
-}
-
-bool HasMainLight(ToonLight light)
-{
-    return any(light.color > 0.0);
-}
-
 ToonLight GetToonMainLight(Surface surface, GI gi)
 {
     ToonLight light;
@@ -42,7 +28,7 @@ ToonLight GetToonMainLight(Surface surface, GI gi)
     light.shadowAttenuation = 1.0;
     light.sceneShadowAttenuation = 1.0;
 
-    if (!HasMainLight(light) || !IsLightLayerMatching(light.renderingLayerMask, surface.renderingLayerMask))
+    if (!light.IsValid() || !IsLightLayerMatching(light.renderingLayerMask, surface.renderingLayerMask))
     {
         return light;
     }
