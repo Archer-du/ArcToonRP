@@ -96,10 +96,10 @@ float3 IncomingLight(Surface surface, Fragment fragment, ToonLight light)
     return attenuation * light.distanceAttenuation * light.color * surface.occlusion;
 }
 
-float3 GetLighting(Surface surface, Fragment fragment, BRDF brdf, ToonLight light)
+float3 GetLighting(Surface surface, Fragment fragment, BRDF brdf, ToonLight light, ScreenSpaceRim rim)
 {
     return IncomingLight(surface, fragment, light) *
-        (ToonDirectBRDF(surface, brdf, light) + ScreenSpaceRimLight(fragment, surface, light));
+        (ToonDirectBRDF(surface, brdf, light) + EvaluateScreenSpaceRim(rim, surface, light.directionWS));
 }
 
 #endif

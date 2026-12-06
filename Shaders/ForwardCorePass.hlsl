@@ -14,7 +14,8 @@ float3 ToonComputeLighting(Surface surface, InputConfig config, BRDF brdf, GI gi
     ToonLight mainLight = GetToonMainLight(surface, gi);
     if (HasMainLight(mainLight) && IsLightLayerMatching(mainLight.renderingLayerMask, surface.renderingLayerMask))
     {
-        finalColor += GetLighting(surface, config.fragment, brdf, mainLight);
+        ScreenSpaceRim rim = SampleScreenSpaceRim(config.fragment, surface);
+        finalColor += GetLighting(surface, config.fragment, brdf, mainLight, rim);
     }
     return finalColor;
 }
