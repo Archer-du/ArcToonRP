@@ -51,7 +51,7 @@ float3 SampleLightMap(float2 lightMapUV)
 
 float3 SampleLightProbe(Surface surface)
 {
-    float3 normalWS = surface.GetGISampleNormalWS();
+    float3 normalWS = surface.normalWS;
     #if defined(LIGHTMAP_ON)
     return 0.0;
     #else
@@ -78,7 +78,7 @@ float4 SampleBakedShadows(float2 lightMapUV, Surface surface)
 
 float3 SampleEnvironment(Surface surface, BRDF brdf)
 {
-    float3 uvw = reflect(-surface.viewDirectionWS, surface.GetGISampleNormalWS());
+    float3 uvw = reflect(-surface.viewDirectionWS, surface.normalWS);
     float mipLevel = PerceptualRoughnessToMipmapLevel(brdf.perceptualRoughness);
     float4 environment = SAMPLE_TEXTURECUBE_LOD(
         unity_SpecCube0, samplerunity_SpecCube0, uvw, mipLevel

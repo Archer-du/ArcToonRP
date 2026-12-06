@@ -276,6 +276,10 @@ Shader "ArcToon/ToonFringe"
 
         // ------------------------ Internal
         [HideInInspector] _PerObjectShadowCasterID("Per Object Shadow Caster ID", Float) = -1
+        [HideInInspector] _HeadCenterWS ("Head Center WS", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _HeadRightWS ("Head Right WS", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _HeadUpWS ("Head Up WS", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _HeadForwardWS ("Head Forward WS", Vector) = (0, 0, 0, 0)
 
         // ------------------------ Region ID
         _RegionCount ("Region Count", Integer) = 1
@@ -348,6 +352,10 @@ Shader "ArcToon/ToonFringe"
             UNITY_DEFINE_INSTANCED_PROP(float4, _FringeShadowBiasScale)
 
             UNITY_DEFINE_INSTANCED_PROP(float, _PerObjectShadowCasterID)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _HeadCenterWS)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _HeadRightWS)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _HeadUpWS)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _HeadForwardWS)
             UNITY_DEFINE_INSTANCED_PROP(float, _ReceiveShadows)
 
             UNITY_DEFINE_INSTANCED_PROP(int, _RegionCount)
@@ -356,6 +364,7 @@ Shader "ArcToon/ToonFringe"
 
         // --- post-CBUFFER Interface (dependency-bearing) ---
         #include "Packages/com.arctoon.rendering.universal/Shaders/Interface/SurfaceInterface.hlsl"
+        #include "Packages/com.arctoon.rendering.universal/Shaders/Interface/HeadSpaceInterface.hlsl"
         #include "Packages/com.arctoon.rendering.universal/Shaders/Interface/SpecularInterface.hlsl"
         #include "Packages/com.arctoon.rendering.universal/Shaders/Interface/RimLightInterface.hlsl"
         #include "Packages/com.arctoon.rendering.universal/Shaders/Interface/FringeInterface.hlsl"

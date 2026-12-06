@@ -253,10 +253,6 @@ Shader "ArcToon/ToonFace"
         [Label(Shadow Offset)]
         [EditCondition(_LightMapSDF)]
         _ShadowOffsetSDF ("SDF Light Map Attenuation Offset", Range(-1, 1)) = 0
-        [Indent]
-        [Vector3]
-        [EditCondition(_LightMapSDF)]
-        _FaceVector ("Face Vector", Vector) = (0, 0, 1, 0)
 
         [HideInInspector] [Toggle(_SDF_LIGHT_MAP_SPEC)] _LightMapSpecularSDFToggle ("Use SDF Light Map Specular", Float) = 0
         [HideInInspector] _NoseSpecularStrengthSDF ("SDF Light Map Nose Specular Strength", Range(0, 1)) = 0.5
@@ -275,6 +271,34 @@ Shader "ArcToon/ToonFace"
         [Toggle] _SDFLightMapRegionEnabled5 ("SDF Light Map Region 5", Float) = 1
         [Toggle] _SDFLightMapRegionEnabled6 ("SDF Light Map Region 6", Float) = 1
         [Toggle] _SDFLightMapRegionEnabled7 ("SDF Light Map Region 7", Float) = 1
+
+        [Section(FaceProxyNormal)]
+        [ToggleGroup(Face Proxy Ellipsoid, _FACE_PROXY_ELLIPSOID)]
+        [TextureWithUV(2)]
+        [TextureKeyword(_FACE_PROXY_MASK)]
+        [NoScaleOffset] _FaceProxyMask ("Mask", 2D) = "white" {}
+        _FaceProxyMaskUV ("Face Proxy Mask UV", Integer) = 1
+        [Indent]
+        [Label(Channel)]
+        [TextureChannel(false)]
+        [EditCondition(_FaceProxyMask)]
+        [EditConditionHides]
+        _FaceProxyMaskChannel ("Face Proxy Mask Channel", Integer) = 3
+        [Label(Strength)]
+        _FaceProxyStrength ("Face Proxy Strength", Range(0, 1)) = 1
+        [Indent]
+        [Label(Accept Face Proxy)]
+        [RegionProperty(true)]
+        [EditCondition(_RegionCount GT 1)]
+        [EditConditionHides]
+        [Toggle] _FaceProxyRegionEnabled0 ("Face Proxy Region 0", Float) = 1
+        [Toggle] _FaceProxyRegionEnabled1 ("Face Proxy Region 1", Float) = 1
+        [Toggle] _FaceProxyRegionEnabled2 ("Face Proxy Region 2", Float) = 1
+        [Toggle] _FaceProxyRegionEnabled3 ("Face Proxy Region 3", Float) = 1
+        [Toggle] _FaceProxyRegionEnabled4 ("Face Proxy Region 4", Float) = 1
+        [Toggle] _FaceProxyRegionEnabled5 ("Face Proxy Region 5", Float) = 1
+        [Toggle] _FaceProxyRegionEnabled6 ("Face Proxy Region 6", Float) = 1
+        [Toggle] _FaceProxyRegionEnabled7 ("Face Proxy Region 7", Float) = 1
 
         // ------------------------ Engine
         [Group(Engine)]
@@ -319,6 +343,10 @@ Shader "ArcToon/ToonFace"
         [Enum(UnityEngine.Rendering.StencilOp)] _StencilZFail ("Stencil ZFail Op", Float) = 0
 
         [HideInInspector] _PerObjectShadowCasterID("Per Object Shadow Caster ID", Float) = -1
+        [HideInInspector] _HeadCenterWS ("Head Center WS", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _HeadRightWS ("Head Right WS", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _HeadUpWS ("Head Up WS", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _HeadForwardWS ("Head Forward WS", Vector) = (0, 0, 0, 0)
 
         // ------------------------ Region ID
         _RegionCount ("Region Count", Integer) = 1
@@ -387,14 +415,22 @@ Shader "ArcToon/ToonFace"
             UNITY_DEFINE_INSTANCED_PROP(int, _TangentShiftMapUV)
             UNITY_DEFINE_INSTANCED_PROP(float, _TangentShiftOffset)
 
-            UNITY_DEFINE_INSTANCED_PROP(float4, _FaceVector)
             UNITY_DEFINE_INSTANCED_PROP(int, _LightMapSDFUV)
             UNITY_DEFINE_INSTANCED_PROP(float, _ShadowOffsetSDF)
             UNITY_DEFINE_INSTANCED_PROP(float, _NoseSpecularStrengthSDF)
             UNITY_DEFINE_INSTANCED_PROP(float, _NoseSpecularSmoothSDF)
             REGION_PROP_DECLARE(float, _SDFLightMapRegionEnabled)
 
+            UNITY_DEFINE_INSTANCED_PROP(int, _FaceProxyMaskUV)
+            UNITY_DEFINE_INSTANCED_PROP(int, _FaceProxyMaskChannel)
+            UNITY_DEFINE_INSTANCED_PROP(float, _FaceProxyStrength)
+            REGION_PROP_DECLARE(float, _FaceProxyRegionEnabled)
+
             UNITY_DEFINE_INSTANCED_PROP(float, _PerObjectShadowCasterID)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _HeadCenterWS)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _HeadRightWS)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _HeadUpWS)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _HeadForwardWS)
             UNITY_DEFINE_INSTANCED_PROP(float, _ReceiveShadows)
 
             UNITY_DEFINE_INSTANCED_PROP(int, _RegionCount)
@@ -403,6 +439,8 @@ Shader "ArcToon/ToonFace"
 
         // --- post-CBUFFER Interface (dependency-bearing) ---
         #include "Packages/com.arctoon.rendering.universal/Shaders/Interface/SurfaceInterface.hlsl"
+        #include "Packages/com.arctoon.rendering.universal/Shaders/Interface/HeadSpaceInterface.hlsl"
+        #include "Packages/com.arctoon.rendering.universal/Shaders/Interface/FaceProxyInterface.hlsl"
         #include "Packages/com.arctoon.rendering.universal/Shaders/Interface/SpecularInterface.hlsl"
         #include "Packages/com.arctoon.rendering.universal/Shaders/Interface/RimLightInterface.hlsl"
         #include "Packages/com.arctoon.rendering.universal/Shaders/Interface/SDFFaceInterface.hlsl"
@@ -466,6 +504,9 @@ Shader "ArcToon/ToonFace"
             #pragma shader_feature_local _SDF_LIGHT_MAP
 
             #pragma shader_feature_local _SDF_LIGHT_MAP_SPEC
+
+            #pragma shader_feature_local _FACE_PROXY_ELLIPSOID
+            #pragma shader_feature_local _FACE_PROXY_MASK
 
             #pragma shader_feature_local _ _REGION_ID_TEXTURE _REGION_ID_VERTEX_COLOR
 
