@@ -11,13 +11,10 @@
 float3 ToonComputeLighting(Surface surface, InputConfig config, BRDF brdf, GI gi)
 {
     float3 finalColor = IndirectBRDF(surface, brdf, gi.diffuse, gi.specular);
-    for (int i = 0; i < _DirectionalLightCount; i++)
+    ToonLight mainLight = GetToonMainLight(surface, gi);
+    if (HasMainLight(mainLight) && IsLightLayerMatching(mainLight.renderingLayerMask, surface.renderingLayerMask))
     {
-        Light light = GetDirectionalLight(i, surface, gi);
-        if (RenderingLayersOverlap(surface, light))
-        {
-            finalColor += GetLighting(surface, config.fragment, brdf, light);
-        }
+        finalColor += GetLighting(surface, config.fragment, brdf, mainLight);
     }
     return finalColor;
 }

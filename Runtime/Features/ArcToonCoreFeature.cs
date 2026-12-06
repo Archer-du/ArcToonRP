@@ -10,7 +10,6 @@ namespace ArcToon.Rendering.Universal
         [SerializeField]
         private PerObjectShadowSettings m_PerObjectShadowSettings = new PerObjectShadowSettings();
 
-        private DirectionalLightPass m_DirectionalLightPass;
         private MainLightShadowSplitPass m_MainLightShadowSplitPass;
         private PerObjectShadowPass m_PerObjectShadowPass;
         private TransparentDepthPass m_TransparentDepthPass;
@@ -26,7 +25,6 @@ namespace ArcToon.Rendering.Universal
         {
             m_PerObjectShadowSettings ??= new PerObjectShadowSettings();
 
-            m_DirectionalLightPass = new DirectionalLightPass();
             m_MainLightShadowSplitPass = new MainLightShadowSplitPass(m_PerObjectShadowSettings);
             m_PerObjectShadowPass = new PerObjectShadowPass(m_PerObjectShadowSettings);
             m_TransparentDepthPass = new TransparentDepthPass();
@@ -70,7 +68,6 @@ namespace ArcToon.Rendering.Universal
                 return;
             }
 
-            renderer.EnqueuePass(m_DirectionalLightPass);
             renderer.EnqueuePass(m_MainLightShadowSplitPass);
             renderer.EnqueuePass(m_PerObjectShadowPass);
             renderer.EnqueuePass(m_TransparentDepthPass);

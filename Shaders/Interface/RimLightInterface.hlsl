@@ -22,7 +22,7 @@ float GetRimLightDepthBias()
     return INPUT_PROP(_RimDepthBias) * 0.1;
 }
 
-float3 ScreenSpaceRimLight(Fragment fragment, Surface surface, Light light)
+float3 ScreenSpaceRimLight(Fragment fragment, Surface surface, ToonLight light)
 {
     float3 normalHVS = SafeNormalize(float3(surface.normalVS.x, surface.normalVS.y, 0.0));
     float3 lightDirVS = SafeNormalize(TransformWorldToViewDir(light.directionWS));
