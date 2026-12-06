@@ -14,5 +14,7 @@ namespace ArcToon.Rendering.Universal
         VertexColorG = 7,
         VertexColorB = 8,
         VertexColorA = 9,
+        AdditionalLightCount = 10,
+        AdditionalLightDiffuse = 11,
     }
 }

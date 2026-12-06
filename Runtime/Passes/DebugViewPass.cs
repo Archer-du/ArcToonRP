@@ -80,6 +80,10 @@ namespace ArcToon.Rendering.Universal
                 passData.Mode = mode;
 
                 builder.UseRendererList(passData.RendererList);
+                if (mode == DebugViewMode.AdditionalLightDiffuse && resourceData.additionalShadowsTexture.IsValid())
+                {
+                    builder.UseTexture(resourceData.additionalShadowsTexture, AccessFlags.Read);
+                }
                 builder.SetRenderAttachment(resourceData.activeColorTexture, 0, AccessFlags.Write);
                 builder.SetRenderAttachmentDepth(debugDepth, AccessFlags.ReadWrite);
                 builder.AllowGlobalStateModification(true);
