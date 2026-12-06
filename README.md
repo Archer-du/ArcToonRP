@@ -46,12 +46,22 @@ Or add the entry directly to `Packages/manifest.json`:
 
 See [Documentation~/PerObjectShadow.md](Documentation~/PerObjectShadow.md) for full details.
 
-### 3. Assign Shaders
+### 3. Configure Character Render Context
+
+Attach **Character Render Context** (`Add Component > ArcToon > Character Render Context`) to each character root object and assign the character's **Head Bone** under **Head Reference** (adjusting local center offset, rotation offset, and ellipsoid semi-axes with the SceneView wireframe gizmo).
+
+This component synchronizes the per-character head coordinate basis (`_HeadCenterWS`, `_HeadRightWS`, `_HeadUpWS`, `_HeadForwardWS`) via `MaterialPropertyBlock` before rendering and drives:
+
+- Procedural ellipsoid face proxy normals on `ArcToon/ToonFace`
+- Head-local SDF face shadow and nose specular evaluation (`SDFFaceInterface`)
+- Head-local hair specular parallax mask offset (`_SPEC_PARALLAX`)
+
+### 4. Assign Shaders
 
 The package provides the following shaders under the `ArcToon/` menu:
 
 - `ArcToon/ToonBase` — general opaque/cutout toon surfaces (body, clothing, props)
-- `ArcToon/ToonFace` — stylized face shading with SDF light map support
+- `ArcToon/ToonFace` — stylized face shading with SDF light map and procedural ellipsoid face proxy normal support (DCC tangent-space proxy normal maps reuse `_NormalMap`)
 - `ArcToon/ToonPupil` — stylized eye/pupil shading with refraction and MatCap
 - `ArcToon/ToonFringe` — hair fringe with stencil eye-through and face shadow projection
 - `ArcToon/ToonTransparent` — order-independent transparency (Weighted Average and Depth Peeling)
@@ -60,10 +70,12 @@ The package provides the following shaders under the `ArcToon/` menu:
 ## Features
 
 - **Forward Core Rendering**: Custom `ForwardCore` LightMode pass supporting up to 4 directional lights (URP main light at index 0 with real-time shadows).
+- **Character Render Context & Face Proxy Normal**: Unified per-character head bone basis driving procedural ellipsoid face proxy normals (with mask texture UV/channel selection and multi-region gating), head-space SDF face lighting, and head-space hair parallax specular.
 - **Per-Object Shadow**: Tightly fitted per-character shadow atlas (`_PerObjectShadowAtlas`) separated from environment shadows, with per-material 4-mode shadow reception (`Off`, `All`, `Scene Only`, `Self Only`) and automatic fallback to main light CSM.
 - **Stencil Mask & Fringe Shadow**: Depth/stencil prepass and stencil mask output for eyelash/pupil eye-through and hair fringe shadow projection onto the face.
 - **Geometry Outline**: Dedicated `GeometryOutline` pass rendered after the forward pass.
 - **Order-Independent Transparency (OIT)**: Weighted Average and Depth Peeling modes with transparent depth pre-write and transparent outline support.
+- **Rendering Debugger Integration**: `DebugView` RenderGraph pass running after post-processing (exposed under **Window > Analysis > Rendering Debugger > ArcToon** in Editor and Development builds) supporting `GeometryNormalWS`, `ShadingNormalWS`, `FaceProxyWeight`, `RegionID` (with on-screen and panel color legends), and `VertexColor` channels.
 - **Declarative ShaderGUI**: Composable ShaderLab attribute-driven material inspector supporting groups, sections, toggle groups, edit conditions, keyword sync, and multi-region editing. See [Documentation~/ShaderGUI.md](Documentation~/ShaderGUI.md).
 
 ## Global Illumination
