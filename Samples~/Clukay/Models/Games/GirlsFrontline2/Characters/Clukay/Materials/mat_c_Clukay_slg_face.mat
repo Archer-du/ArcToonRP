@@ -12,6 +12,8 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
+  - _FACE_PROXY_ELLIPSOID
+  - _FACE_PROXY_MASK
   - _RECEIVE_FRINGE_SHADOWS
   - _RECEIVE_SHADOWS
   - _SDF_LIGHT_MAP
@@ -69,6 +71,10 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _EmissionMap:
         m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceProxyMask:
+        m_Texture: {fileID: 2800000, guid: 7ec91a1c03989634293709bbb0ccff08, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _LightMapSDF:
@@ -129,6 +135,8 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints:
     - _AttenuationModel: 0
+    - _FaceProxyMaskChannel: 3
+    - _FaceProxyMaskUV: 1
     - _HighlightType: 0
     - _LightMapSDFUV: 1
     - _MetallicMapChannel: 1
@@ -163,6 +171,15 @@ Material:
     - _DirectLightSpecSigmoidSharp: 1
     - _DirectLightSpecSmooth: 0.5
     - _DstBlend: 0
+    - _FaceProxyRegionEnabled0: 1
+    - _FaceProxyRegionEnabled1: 1
+    - _FaceProxyRegionEnabled2: 1
+    - _FaceProxyRegionEnabled3: 1
+    - _FaceProxyRegionEnabled4: 1
+    - _FaceProxyRegionEnabled5: 1
+    - _FaceProxyRegionEnabled6: 1
+    - _FaceProxyRegionEnabled7: 1
+    - _FaceProxyStrength: 1
     - _Fresnel: 1
     - _FringeShadowBiasScale: 0.5
     - _FringeShadowBiasScaleX: 0.5
@@ -231,6 +248,10 @@ Material:
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _FaceVector: {r: 0, g: 0, b: 1, a: 0}
     - _FrontTint: {r: 1, g: 1, b: 1, a: 1}
+    - _HeadCenterWS: {r: 0, g: 0, b: 0, a: 0}
+    - _HeadForwardWS: {r: 0, g: 0, b: 0, a: 0}
+    - _HeadRightWS: {r: 0, g: 0, b: 0, a: 0}
+    - _HeadUpWS: {r: 0, g: 0, b: 0, a: 0}
     - _OutlineColor0: {r: 0.23584908, g: 0.09873396, b: 0.078987196, a: 1}
     - _OutlineColor1: {r: 0.1, g: 0.1, b: 0.1, a: 1}
     - _OutlineColor2: {r: 0.1, g: 0.1, b: 0.1, a: 1}

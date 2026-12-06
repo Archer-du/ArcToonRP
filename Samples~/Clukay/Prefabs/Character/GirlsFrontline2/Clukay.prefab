@@ -156,6 +156,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0fc93b2d8634348faa92a01972539072, type: 3}
       insertIndex: -1
       addedObject: {fileID: 57196349461693114}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0fc93b2d8634348faa92a01972539072, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8590169331925404022}
   m_SourcePrefab: {fileID: 100100000, guid: 0fc93b2d8634348faa92a01972539072, type: 3}
 --- !u!1 &2254652182319516716 stripped
 GameObject:
@@ -174,3 +177,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c2675ecb0e545049ba51fa759adda98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ArcToon.Rendering.Universal.Runtime::ArcToon.Behavior.PerObjectShadowCaster
+--- !u!114 &8590169331925404022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2254652182319516716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f20ba91f66554e94cac68451efdde423, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ArcToon.Rendering.Universal.Runtime::ArcToon.Behavior.CharacterRenderContext
+  m_HeadReference:
+    headBone: {fileID: 7769472781797702645}
+    centerOffset: {x: 0, y: 0.06, z: 0}
+    rotationOffset: {x: 0, y: 0, z: 0}
+    ellipsoidRadii: {x: 0.08, y: 0.1, z: 0.09}
+--- !u!4 &7769472781797702645 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8672241505205078664, guid: 0fc93b2d8634348faa92a01972539072, type: 3}
+  m_PrefabInstance: {fileID: 1408302764919615869}
+  m_PrefabAsset: {fileID: 0}

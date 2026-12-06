@@ -15,7 +15,7 @@ Stylized toon rendering features, shaders, and declarative ShaderGUI for the Uni
 3. Enter your repository URL with a version tag:
 
 ```text
-https://github.com/Archer-du/ArcToonRP.git#v0.1.0-preview.1
+https://github.com/Archer-du/ArcToonRP.git#v0.1.0-preview.2
 ```
 
 Or add the entry directly to `Packages/manifest.json`:
@@ -23,7 +23,7 @@ Or add the entry directly to `Packages/manifest.json`:
 ```json
 {
   "dependencies": {
-    "com.arctoon.rendering.universal": "https://github.com/Archer-du/ArcToonRP.git#v0.1.0-preview.1"
+    "com.arctoon.rendering.universal": "https://github.com/Archer-du/ArcToonRP.git#v0.1.0-preview.2"
   }
 }
 ```
@@ -102,7 +102,7 @@ After importing the sample:
 
 ## Preview Limitations
 
-This `0.1.0-preview.1` release has the following known limitations:
+This `0.1.0-preview.2` release has the following known limitations:
 
 - Point and spot lights are not yet integrated into toon shading.
 - Only the URP main directional light (index 0) casts real-time shadows.
