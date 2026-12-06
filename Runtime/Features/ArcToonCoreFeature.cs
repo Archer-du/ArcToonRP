@@ -40,6 +40,11 @@ namespace ArcToon.Rendering.Universal
 
         private void OnBeginContextRendering(ScriptableRenderContext context, List<Camera> cameras)
         {
+            if (isActive)
+            {
+                CharacterRenderContextManager.SyncAllContexts();
+            }
+
             if (m_PerObjectShadowSettings == null)
             {
                 return;
