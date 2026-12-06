@@ -25,7 +25,7 @@ float3 SigmoidRampColor(float attenuationUV)
     #endif
 }
 
-float3 ShadeDiffuseBody(Surface surface, Light light, float shadow)
+float3 ShadeDiffuseBody(Surface surface, ToonLight light, float shadow)
 {
     float halfLambert = GetHalfLambertFactor(surface.normalWS, light.directionWS);
     float offset = INPUT_PROP(_DirectLightAttenOffset);

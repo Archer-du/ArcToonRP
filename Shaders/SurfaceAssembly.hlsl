@@ -93,7 +93,7 @@ Surface BuildSurface(Varyings input, bool isFrontFace, InputConfig config)
     surface.occlusion = GetOcclusion(config);
     surface.fresnelStrength = GetFresnel(config);
     surface.dither = InterleavedGradientNoise(config.fragment.positionSS, 0);
-    surface.renderingLayerMask = asuint(unity_RenderingLayer.x);
+    surface.renderingLayerMask = GetMeshRenderingLayer();
     surface.perObjectCasterID = GetPerObjectShadowCasterID();
     surface.receiveShadows = GetReceiveShadows();
 

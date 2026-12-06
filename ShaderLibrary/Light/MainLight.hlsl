@@ -1,7 +1,8 @@
-#ifndef ARCTOON_DIRECTIONAL_LIGHT_INCLUDED
-#define ARCTOON_DIRECTIONAL_LIGHT_INCLUDED
+#ifndef ARCTOON_MAIN_LIGHT_INCLUDED
+#define ARCTOON_MAIN_LIGHT_INCLUDED
 
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RealtimeLights.hlsl"
 #include "Packages/com.arctoon.rendering.universal/ShaderLibrary/Shadow.hlsl"
 #include "Packages/com.arctoon.rendering.universal/ShaderLibrary/Surface.hlsl"
 #include "Packages/com.arctoon.rendering.universal/ShaderLibrary/GI.hlsl"
@@ -12,29 +13,28 @@
 #define RECEIVE_SHADOWS_SCENE_ONLY 2
 #define RECEIVE_SHADOWS_SELF_ONLY 3
 
-int _DirectionalLightCount;
-
-CBUFFER_START(ArcToonDirectionalLights)
-    float4 _DirectionalLightDirections[4];
-    float4 _DirectionalLightColors[4];
-CBUFFER_END
-
-Light GetDirectionalLight(int lightIndex, Surface surface, GI gi)
+float3 GetMainLightDirection()
 {
-    Light light;
-    light.isMainLight = lightIndex == 0;
-    light.color = _DirectionalLightColors[lightIndex].rgb;
+    return SafeNormalize(_MainLightPosition.xyz);
+}
 
-    float4 direction = _DirectionalLightDirections[lightIndex];
-    light.directionWS = normalize(direction.xyz);
-    light.renderingLayerMask = asuint(direction.w);
-
+ToonLight GetToonMainLight(Surface surface, GI gi)
+{
+    ToonLight light;
+    light.color = _MainLightColor.rgb;
+    light.directionWS = SafeNormalize(_MainLightPosition.xyz);
     light.distanceAttenuation = 1.0;
+    light.renderingLayerMask = _MainLightLayerMask;
     light.shadowAttenuation = 1.0;
     light.sceneShadowAttenuation = 1.0;
 
+    if (!light.IsValid() || !IsLightLayerMatching(light.renderingLayerMask, surface.renderingLayerMask))
+    {
+        return light;
+    }
+
     #if defined(_RECEIVE_SHADOWS) && (defined(_MAIN_LIGHT_SHADOWS) || defined(_MAIN_LIGHT_SHADOWS_CASCADE) || defined(_MAIN_LIGHT_SHADOWS_SCREEN))
-    if (lightIndex == 0 && surface.receiveShadows != RECEIVE_SHADOWS_OFF)
+    if (surface.receiveShadows != RECEIVE_SHADOWS_OFF)
     {
         bool receiveScene = surface.receiveShadows == RECEIVE_SHADOWS_ALL || surface.receiveShadows == RECEIVE_SHADOWS_SCENE_ONLY;
         bool receiveSelf = surface.receiveShadows == RECEIVE_SHADOWS_ALL || surface.receiveShadows == RECEIVE_SHADOWS_SELF_ONLY;

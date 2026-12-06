@@ -10,7 +10,7 @@
 // SigmoidRamp.hlsl, Common.hlsl. The diffuse attenuation model is selected by
 // _ATTEN_LINEAR_PARTITION and pulled in below from its own model file.
 
-float3 ToonSpecularStrength(Surface surface, BRDF brdf, Light light)
+float3 ToonSpecularStrength(Surface surface, BRDF brdf, ToonLight light)
 {
     // TODO: config
     #if defined(_SDF_LIGHT_MAP)
@@ -56,18 +56,15 @@ float3 ToonSpecularStrength(Surface surface, BRDF brdf, Light light)
     return specularStrength;
 }
 
-float3 ToonDirectBRDF(Surface surface, BRDF brdf, Light light)
+float3 ToonDirectBRDF(Surface surface, BRDF brdf, ToonLight light)
 {
     return ToonSpecularStrength(surface, brdf, light) * brdf.specular + brdf.diffuse;
 }
 
-float FoldFringeShadow(float shadow, Fragment fragment, Light light)
+float FoldFringeShadow(float shadow, Fragment fragment)
 {
     #if defined(_RECEIVE_FRINGE_SHADOWS)
-    if (light.isMainLight)
-    {
-        shadow = min(shadow, 1.0 - SampleFringeShadow(fragment));
-    }
+    shadow = min(shadow, 1.0 - SampleFringeShadow(fragment));
     #endif
     return shadow;
 }
@@ -78,7 +75,7 @@ float FoldFringeShadow(float shadow, Fragment fragment, Light light)
     #include "Packages/com.arctoon.rendering.universal/Shaders/Assembly/SigmoidRampModel.hlsl"
 #endif
 
-float3 IncomingLight(Surface surface, Fragment fragment, Light light)
+float3 IncomingLight(Surface surface, Fragment fragment, ToonLight light)
 {
     float3 attenuation;
     #if defined(_SDF_LIGHT_MAP)
@@ -86,23 +83,23 @@ float3 IncomingLight(Surface surface, Fragment fragment, Light light)
     {
         FaceSDFSample face = SampleFaceSDF(surface, light);
         float shadow = min(face.shadowMask, light.sceneShadowAttenuation);
-        shadow = FoldFringeShadow(shadow, fragment, light);
+        shadow = FoldFringeShadow(shadow, fragment);
         attenuation = ShadeDiffuseFace(surface, face, shadow);
     }
     else
     #endif
     {
-        float shadow = FoldFringeShadow(light.shadowAttenuation, fragment, light);
+        float shadow = FoldFringeShadow(light.shadowAttenuation, fragment);
         attenuation = ShadeDiffuseBody(surface, light, shadow);
     }
 
     return attenuation * light.distanceAttenuation * light.color * surface.occlusion;
 }
 
-float3 GetLighting(Surface surface, Fragment fragment, BRDF brdf, Light light)
+float3 GetLighting(Surface surface, Fragment fragment, BRDF brdf, ToonLight light, ScreenSpaceRim rim)
 {
     return IncomingLight(surface, fragment, light) *
-        (ToonDirectBRDF(surface, brdf, light) + ScreenSpaceRimLight(fragment, surface, light));
+        (ToonDirectBRDF(surface, brdf, light) + EvaluateScreenSpaceRim(rim, surface, light.directionWS));
 }
 
 #endif

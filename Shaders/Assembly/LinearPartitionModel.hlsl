@@ -26,7 +26,7 @@ float3 LinearPartitionColor(float litFactor, int regionIndex)
         attenuation);
 }
 
-float3 ShadeDiffuseBody(Surface surface, Light light, float shadow)
+float3 ShadeDiffuseBody(Surface surface, ToonLight light, float shadow)
 {
     float NoL = GetHalfLambertFactor(surface.normalWS, light.directionWS) * 2.0 - 1.0;
     return LinearPartitionColor(min(NoL, shadow * 2.0 - 1.0), surface.regionIndex);

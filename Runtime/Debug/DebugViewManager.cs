@@ -48,7 +48,7 @@ namespace ArcToon.Rendering.Universal
             panel.children.Add(new DebugUI.EnumField
             {
                 displayName = "Debug View Mode",
-                tooltip = "Visualize surface geometry, normals, face proxy weights, or region IDs after post-processing.",
+                tooltip = "Visualize surface geometry, normals, face proxy weights, region IDs, or Forward+ additional lights after post-processing.",
                 autoEnum = typeof(DebugViewMode),
                 getter = static () => (int)s_Mode,
                 setter = static value => s_Mode = (DebugViewMode)value,

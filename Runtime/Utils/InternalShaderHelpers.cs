@@ -21,9 +21,6 @@ namespace ArcToon.Utils
         {
             public static readonly int CameraDepthTexture = ShaderPropertyID();
             public static readonly int FringeShadowDepthTexture = ShaderPropertyID();
-            public static readonly int DirectionalLightCount = ShaderPropertyID();
-            public static readonly int DirectionalLightDirections = ShaderPropertyID();
-            public static readonly int DirectionalLightColors = ShaderPropertyID();
             public static readonly int MainLightShadowmapTexture = ShaderPropertyID();
             public static readonly int SceneOnlyMainLightShadowmap = ShaderPropertyID();
             public static readonly int PerObjectShadowAtlas = ShaderPropertyID();

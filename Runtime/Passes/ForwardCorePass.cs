@@ -76,16 +76,10 @@ namespace ArcToon.Rendering.Universal
                 }
 
                 TextureHandle mainShadowsTexture = resourceData.mainShadowsTexture;
-                TextureHandle additionalShadowsTexture = resourceData.additionalShadowsTexture;
 
                 if (mainShadowsTexture.IsValid())
                 {
                     builder.UseTexture(mainShadowsTexture, AccessFlags.Read);
-                }
-
-                if (additionalShadowsTexture.IsValid())
-                {
-                    builder.UseTexture(additionalShadowsTexture, AccessFlags.Read);
                 }
 
                 builder.SetRenderFunc(static (PassData data, RasterGraphContext context) => ExecutePass(data, context));

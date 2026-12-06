@@ -10,22 +10,10 @@
 #include "Packages/com.arctoon.rendering.universal/ShaderLibrary/SigmoidRamp.hlsl"
 #include "Packages/com.arctoon.rendering.universal/ShaderLibrary/LinearPartition.hlsl"
 #include "Packages/com.arctoon.rendering.universal/ShaderLibrary/BRDF.hlsl"
-#include "Packages/com.arctoon.rendering.universal/ShaderLibrary/Light/DirectionalLight.hlsl"
+#include "Packages/com.arctoon.rendering.universal/ShaderLibrary/Light/MainLight.hlsl"
 #include "Packages/com.arctoon.rendering.universal/ShaderLibrary/GI.hlsl"
 
-float3 GetMainLightDirection()
-{
-    if (_DirectionalLightCount <= 0) return 1.0;
-    return normalize(_DirectionalLightDirections[0].xyz);
-}
-
-bool RenderingLayersOverlap(Surface surface, Light light)
-{
-    return light.renderingLayerMask == 0 ||
-        (surface.renderingLayerMask & light.renderingLayerMask) != 0;
-}
-
-float MinimalCookTorranceSpecularTerm(Surface surface, BRDF brdf, Light light)
+float MinimalCookTorranceSpecularTerm(Surface surface, BRDF brdf, ToonLight light)
 {
     float3 h = SafeNormalize(light.directionWS + surface.viewDirectionWS);
     float nh2 = Square(saturate(dot(surface.normalWS, h)));

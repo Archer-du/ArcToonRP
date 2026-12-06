@@ -68,9 +68,8 @@ bool GetSDFLightMapRegionEnabled(int regionIndex)
 }
 
 // SDF face specular (nose highlight): GF2 two-sample product gated by a view/light clipCenter.
-float3 GF2FaceSpecularStrength(Surface surface, Light light)
+float3 GF2FaceSpecularStrength(Surface surface, ToonLight light)
 {
-    if (!light.isMainLight) return 0.0;
     float3 headForwardWS = GetHeadForwardWS();
     float3 headRightWS = GetHeadRightWS();
     float3 headCenterWS = GetHeadCenterWS();
@@ -106,7 +105,7 @@ struct FaceSDFSample
     float shadowMask;
 };
 
-FaceSDFSample SampleFaceSDF(Surface surface, Light light)
+FaceSDFSample SampleFaceSDF(Surface surface, ToonLight light)
 {
     float3 headForwardWS = GetHeadForwardWS();
     float3 headRightWS = GetHeadRightWS();

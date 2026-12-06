@@ -130,19 +130,19 @@ Shader "ArcToon/ToonFringe"
         [Indent]
         [EditCondition(_AttenuationModel EQ 1)]
         [EditConditionHides]
-        _DiffuseOffset ("Diffuse Offset", Range(-1, 1)) = 0
+        _DiffuseOffset ("Diffuse Offset", Range(-1, 1)) = -0.25
         [Indent]
         [EditCondition(_AttenuationModel EQ 1)]
         [EditConditionHides]
-        _AlbedoSmoothness ("Albedo Smoothness", Range(0, 1)) = 0.5
+        _AlbedoSmoothness ("Albedo Smoothness", Range(0, 1)) = 0.2
         [Indent]
         [EditCondition(_AttenuationModel EQ 1)]
         [EditConditionHides]
-        _ShadowFadeTint ("Shadow Fade Tint", Color) = (1, 1, 1, 1)
+        _ShadowFadeTint ("Shadow Fade Tint", Color) = (0.67, 0.67, 0.67, 1)
         [Indent]
         [EditCondition(_AttenuationModel EQ 1)]
         [EditConditionHides]
-        _ShadowTint ("Shadow Tint", Color) = (1, 1, 1, 1)
+        _ShadowTint ("Shadow Tint", Color) = (0.82, 0.82, 0.82, 1)
         [Indent]
         [EditCondition(_AttenuationModel EQ 1)]
         [EditConditionHides]
@@ -164,27 +164,27 @@ Shader "ArcToon/ToonFringe"
         [RegionProperty(true)]
         [EditCondition(_AttenuationModel EQ 1)]
         [EditConditionHides]
-        _ShadowColor0 ("Shadow Color 0", Color) = (0.5, 0.5, 0.55, 1)
-        _ShadowColor1 ("Shadow Color 1", Color) = (0.5, 0.5, 0.55, 1)
-        _ShadowColor2 ("Shadow Color 2", Color) = (0.5, 0.5, 0.55, 1)
-        _ShadowColor3 ("Shadow Color 3", Color) = (0.5, 0.5, 0.55, 1)
-        _ShadowColor4 ("Shadow Color 4", Color) = (0.5, 0.5, 0.55, 1)
-        _ShadowColor5 ("Shadow Color 5", Color) = (0.5, 0.5, 0.55, 1)
-        _ShadowColor6 ("Shadow Color 6", Color) = (0.5, 0.5, 0.55, 1)
-        _ShadowColor7 ("Shadow Color 7", Color) = (0.5, 0.5, 0.55, 1)
+        _ShadowColor0 ("Shadow Color 0", Color) = (0.65, 0.65, 0.65, 1)
+        _ShadowColor1 ("Shadow Color 1", Color) = (0.65, 0.65, 0.65, 1)
+        _ShadowColor2 ("Shadow Color 2", Color) = (0.65, 0.65, 0.65, 1)
+        _ShadowColor3 ("Shadow Color 3", Color) = (0.65, 0.65, 0.65, 1)
+        _ShadowColor4 ("Shadow Color 4", Color) = (0.65, 0.65, 0.65, 1)
+        _ShadowColor5 ("Shadow Color 5", Color) = (0.65, 0.65, 0.65, 1)
+        _ShadowColor6 ("Shadow Color 6", Color) = (0.65, 0.65, 0.65, 1)
+        _ShadowColor7 ("Shadow Color 7", Color) = (0.65, 0.65, 0.65, 1)
         [Indent]
         [Label(Shallow Color)]
         [RegionProperty(true)]
         [EditCondition(_AttenuationModel EQ 1)]
         [EditConditionHides]
-        _ShallowColor0 ("Shallow Color 0", Color) = (0.9, 0.9, 0.9, 1)
-        _ShallowColor1 ("Shallow Color 1", Color) = (0.9, 0.9, 0.9, 1)
-        _ShallowColor2 ("Shallow Color 2", Color) = (0.9, 0.9, 0.9, 1)
-        _ShallowColor3 ("Shallow Color 3", Color) = (0.9, 0.9, 0.9, 1)
-        _ShallowColor4 ("Shallow Color 4", Color) = (0.9, 0.9, 0.9, 1)
-        _ShallowColor5 ("Shallow Color 5", Color) = (0.9, 0.9, 0.9, 1)
-        _ShallowColor6 ("Shallow Color 6", Color) = (0.9, 0.9, 0.9, 1)
-        _ShallowColor7 ("Shallow Color 7", Color) = (0.9, 0.9, 0.9, 1)
+        _ShallowColor0 ("Shallow Color 0", Color) = (1, 1, 1, 1)
+        _ShallowColor1 ("Shallow Color 1", Color) = (1, 1, 1, 1)
+        _ShallowColor2 ("Shallow Color 2", Color) = (1, 1, 1, 1)
+        _ShallowColor3 ("Shallow Color 3", Color) = (1, 1, 1, 1)
+        _ShallowColor4 ("Shallow Color 4", Color) = (1, 1, 1, 1)
+        _ShallowColor5 ("Shallow Color 5", Color) = (1, 1, 1, 1)
+        _ShallowColor6 ("Shallow Color 6", Color) = (1, 1, 1, 1)
+        _ShallowColor7 ("Shallow Color 7", Color) = (1, 1, 1, 1)
 
         [Section(GeometryOutline)]
         [ToggleGroupPass(Geometry Outline, GeometryOutline)]
@@ -399,6 +399,7 @@ Shader "ArcToon/ToonFringe"
             #pragma multi_compile_instancing
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
+            #pragma multi_compile _ _LIGHT_LAYERS
             #pragma multi_compile _ LOD_FADE_CROSSFADE
             #pragma multi_compile _ LIGHTMAP_ON
             #pragma multi_compile _ SHADOWS_SHADOWMASK
@@ -459,6 +460,7 @@ Shader "ArcToon/ToonFringe"
             #pragma multi_compile_instancing
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
+            #pragma multi_compile _ _LIGHT_LAYERS
             #pragma multi_compile _ LOD_FADE_CROSSFADE
             #pragma multi_compile _ LIGHTMAP_ON
             #pragma multi_compile _ SHADOWS_SHADOWMASK
