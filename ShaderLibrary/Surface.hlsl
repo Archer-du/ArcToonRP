@@ -22,7 +22,6 @@ struct Surface
     float perObjectCasterID;
     int receiveShadows;
     int regionIndex;
-    float faceProxyWeight;
 
     float2 GetUV(int uvSet)
     {

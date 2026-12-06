@@ -11,7 +11,7 @@ namespace ArcToon.Rendering.Universal
         private const string k_PanelName = "ArcToon";
 
         // Matches _RegionDebugColors in ShaderLibrary/RegionID.hlsl.
-        public static readonly Color[] RegionDebugColors =
+        private static readonly Color[] s_RegionDebugColors =
         {
             new Color(1.0f, 0.2f, 0.2f, 1.0f), // 0: red
             new Color(0.2f, 1.0f, 0.2f, 1.0f), // 1: green
@@ -33,8 +33,6 @@ namespace ArcToon.Rendering.Universal
         }
 
         public static bool IsActive => s_Mode != DebugViewMode.None;
-
-        public static bool IsSurfaceDebugActive => s_Mode != DebugViewMode.None;
 
         [Conditional("DEVELOPMENT_BUILD"), Conditional("UNITY_EDITOR")]
         public static void Initialize()
@@ -65,13 +63,12 @@ namespace ArcToon.Rendering.Universal
                 isHiddenCallback = static () => s_Mode != DebugViewMode.RegionID,
             };
 
-            for (int i = 0; i < RegionDebugColors.Length; i++)
+            for (int i = 0; i < s_RegionDebugColors.Length; i++)
             {
-                int index = i;
-                Color swatchColor = RegionDebugColors[i];
+                Color swatchColor = s_RegionDebugColors[i];
                 legendFoldout.children.Add(new DebugUI.ColorField
                 {
-                    displayName = $"Region {index}",
+                    displayName = $"Region {i}",
                     hdr = false,
                     showAlpha = false,
                     getter = () => swatchColor,

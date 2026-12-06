@@ -64,7 +64,7 @@ namespace ArcToon.Rendering.Universal
         {
             CameraType cameraType = renderingData.cameraData.cameraType;
             bool isDebugCamera = cameraType == CameraType.Game || cameraType == CameraType.SceneView;
-            if (isDebugCamera && DebugViewManager.IsSurfaceDebugActive)
+            if (isDebugCamera && DebugViewManager.IsActive)
             {
                 renderer.EnqueuePass(m_DebugViewPass);
                 return;
@@ -78,11 +78,6 @@ namespace ArcToon.Rendering.Universal
             renderer.EnqueuePass(m_ForwardCorePass);
             renderer.EnqueuePass(m_OutlinePass);
             renderer.EnqueuePass(m_TransparentPass);
-
-            if (isDebugCamera && DebugViewManager.IsActive)
-            {
-                renderer.EnqueuePass(m_DebugViewPass);
-            }
         }
 
         protected override void Dispose(bool disposing)

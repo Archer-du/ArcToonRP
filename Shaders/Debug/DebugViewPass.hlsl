@@ -39,7 +39,11 @@ float4 DebugViewFragment(Varyings input, bool isFrontFace : SV_IsFrontFace) : SV
 
     if (_DebugViewMode == DEBUG_VIEW_MODE_FACE_PROXY_WEIGHT)
     {
-        float w = saturate(surface.faceProxyWeight);
+        #if defined(_FACE_PROXY_ELLIPSOID)
+        float w = GetFaceProxyWeight(surface);
+        #else
+        float w = 0.0;
+        #endif
         return float4(w, w, w, 1.0);
     }
 

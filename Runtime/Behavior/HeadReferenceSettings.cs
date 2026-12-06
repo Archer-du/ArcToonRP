@@ -37,7 +37,10 @@ namespace ArcToon.Behavior
 
             if (!IsValid)
             {
-                ClearPropertyBlock(block);
+                block.SetVector(InternalShader.PropertyID.HeadCenterWS, Vector4.zero);
+                block.SetVector(InternalShader.PropertyID.HeadRightWS, Vector4.zero);
+                block.SetVector(InternalShader.PropertyID.HeadUpWS, Vector4.zero);
+                block.SetVector(InternalShader.PropertyID.HeadForwardWS, Vector4.zero);
                 return;
             }
 
@@ -49,19 +52,6 @@ namespace ArcToon.Behavior
             block.SetVector(InternalShader.PropertyID.HeadRightWS, new Vector4(RightWS.x, RightWS.y, RightWS.z, invRx2));
             block.SetVector(InternalShader.PropertyID.HeadUpWS, new Vector4(UpWS.x, UpWS.y, UpWS.z, invRy2));
             block.SetVector(InternalShader.PropertyID.HeadForwardWS, new Vector4(ForwardWS.x, ForwardWS.y, ForwardWS.z, invRz2));
-        }
-
-        public static void ClearPropertyBlock(MaterialPropertyBlock block)
-        {
-            if (block == null)
-            {
-                return;
-            }
-
-            block.SetVector(InternalShader.PropertyID.HeadCenterWS, Vector4.zero);
-            block.SetVector(InternalShader.PropertyID.HeadRightWS, Vector4.zero);
-            block.SetVector(InternalShader.PropertyID.HeadUpWS, Vector4.zero);
-            block.SetVector(InternalShader.PropertyID.HeadForwardWS, Vector4.zero);
         }
     }
 

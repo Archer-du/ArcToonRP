@@ -66,6 +66,7 @@ Shader "ArcToon/ToonTransparent"
         [EditCondition(_MetallicMap)]
         [EditConditionHides]
         _MetallicMapChannel ("Metallic Channel", Integer) = 1
+        [Indent]
         _Metallic ("Metallic", Range(0, 1)) = 0.8
         [TextureSingleLine]
         [TextureKeyword(_ROUGHNESS_MAP)]

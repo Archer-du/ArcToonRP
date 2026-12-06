@@ -39,7 +39,6 @@ void ApplyFaceProxyNormal(inout Surface surface)
 {
     #if defined(_FACE_PROXY_ELLIPSOID)
     float weight = GetFaceProxyWeight(surface);
-    surface.faceProxyWeight = weight;
     if (weight > 0.0)
     {
         float3 proxyNormalWS = ComputeHeadEllipsoidNormalWS(surface.positionWS);

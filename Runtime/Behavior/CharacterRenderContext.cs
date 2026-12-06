@@ -5,7 +5,7 @@ using UnityEngine;
 namespace ArcToon.Behavior
 {
     // Per-character rendering context hub. Owns child renderer discovery and unified
-    // MaterialPropertyBlock updates for character-scoped shader contracts.
+    // MaterialPropertyBlock updates synchronized once per render via beginContextRendering.
     [ExecuteAlways]
     [DisallowMultipleComponent]
     [AddComponentMenu("ArcToon/Character Render Context")]
@@ -31,22 +31,16 @@ namespace ArcToon.Behavior
             return m_HeadReference.TryResolveWorldFrame(out frame);
         }
 
-        public void MarkRenderersDirty()
-        {
-            m_RenderersDirty = true;
-        }
-
         private void OnEnable()
         {
             m_HeadReference ??= new HeadReferenceSettings();
             m_RenderersDirty = true;
             CharacterRenderContextManager.Register(this);
-            SyncForRendering();
         }
 
         private void OnDisable()
         {
-            ClearOwnedPropertyBlocks();
+            ApplyHeadFrame(default);
             CharacterRenderContextManager.Unregister(this);
             m_Renderers.Clear();
             m_RenderersDirty = true;
@@ -66,11 +60,6 @@ namespace ArcToon.Behavior
                     Mathf.Max(m_HeadReference.ellipsoidRadii.y, HeadReferenceSettings.MinEllipsoidRadius),
                     Mathf.Max(m_HeadReference.ellipsoidRadii.z, HeadReferenceSettings.MinEllipsoidRadius));
             }
-
-            if (isActiveAndEnabled)
-            {
-                SyncForRendering();
-            }
         }
 
         public void SyncForRendering()
@@ -83,8 +72,17 @@ namespace ArcToon.Behavior
                 m_HeadReference.TryResolveWorldFrame(out headFrame);
             }
 
-            m_PropertyBlock ??= new MaterialPropertyBlock();
+            ApplyHeadFrame(headFrame);
+        }
 
+        private void ApplyHeadFrame(HeadFrameData frame)
+        {
+            if (m_Renderers.Count == 0)
+            {
+                return;
+            }
+
+            m_PropertyBlock ??= new MaterialPropertyBlock();
             for (int i = 0; i < m_Renderers.Count; i++)
             {
                 Renderer renderer = m_Renderers[i];
@@ -95,7 +93,7 @@ namespace ArcToon.Behavior
 
                 // Read-modify-write preserves properties owned by other components (e.g. PerObjectShadowCaster).
                 renderer.GetPropertyBlock(m_PropertyBlock);
-                headFrame.WriteToPropertyBlock(m_PropertyBlock);
+                frame.WriteToPropertyBlock(m_PropertyBlock);
                 renderer.SetPropertyBlock(m_PropertyBlock);
             }
         }
@@ -122,28 +120,6 @@ namespace ArcToon.Behavior
             m_Renderers.Clear();
             GetComponentsInChildren(true, m_Renderers);
             m_RenderersDirty = false;
-        }
-
-        private void ClearOwnedPropertyBlocks()
-        {
-            if (m_Renderers.Count == 0)
-            {
-                return;
-            }
-
-            m_PropertyBlock ??= new MaterialPropertyBlock();
-            for (int i = 0; i < m_Renderers.Count; i++)
-            {
-                Renderer renderer = m_Renderers[i];
-                if (renderer == null)
-                {
-                    continue;
-                }
-
-                renderer.GetPropertyBlock(m_PropertyBlock);
-                HeadFrameData.ClearPropertyBlock(m_PropertyBlock);
-                renderer.SetPropertyBlock(m_PropertyBlock);
-            }
         }
     }
 }

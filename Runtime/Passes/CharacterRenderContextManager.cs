@@ -9,8 +9,6 @@ namespace ArcToon.Rendering.Universal
         private static readonly HashSet<CharacterRenderContext> s_Contexts = new HashSet<CharacterRenderContext>();
         private static readonly List<CharacterRenderContext> s_ContextSnapshot = new List<CharacterRenderContext>(32);
 
-        public static int RegisteredCount => s_Contexts.Count;
-
         public static void Register(CharacterRenderContext context)
         {
             if (context != null)

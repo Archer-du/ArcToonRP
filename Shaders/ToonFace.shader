@@ -61,6 +61,7 @@ Shader "ArcToon/ToonFace"
         [EditCondition(_MetallicMap)]
         [EditConditionHides]
         _MetallicMapChannel ("Metallic Channel", Integer) = 1
+        [Indent]
         _Metallic ("Metallic", Range(0, 1)) = 0.8
         [TextureSingleLine]
         [TextureKeyword(_ROUGHNESS_MAP)]
@@ -273,10 +274,10 @@ Shader "ArcToon/ToonFace"
         [Toggle] _SDFLightMapRegionEnabled7 ("SDF Light Map Region 7", Float) = 1
 
         [Section(FaceProxyNormal)]
-        [ToggleGroup(Face Proxy Ellipsoid, _FACE_PROXY_ELLIPSOID)]
+        [ToggleGroup(Ellipsoid Proxy Normal, _FACE_PROXY_ELLIPSOID)]
         [TextureWithUV(2)]
         [TextureKeyword(_FACE_PROXY_MASK)]
-        [NoScaleOffset] _FaceProxyMask ("Mask", 2D) = "white" {}
+        [NoScaleOffset] _FaceProxyMask ("Weight Mask", 2D) = "white" {}
         _FaceProxyMaskUV ("Face Proxy Mask UV", Integer) = 1
         [Indent]
         [Label(Channel)]
@@ -284,7 +285,7 @@ Shader "ArcToon/ToonFace"
         [EditCondition(_FaceProxyMask)]
         [EditConditionHides]
         _FaceProxyMaskChannel ("Face Proxy Mask Channel", Integer) = 3
-        [Label(Strength)]
+        [Label(Weight Strength)]
         _FaceProxyStrength ("Face Proxy Strength", Range(0, 1)) = 1
         [Indent]
         [Label(Accept Face Proxy)]
