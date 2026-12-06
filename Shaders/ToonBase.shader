@@ -61,6 +61,7 @@
         [EditCondition(_MetallicMap)]
         [EditConditionHides]
         _MetallicMapChannel ("Metallic Channel", Integer) = 1
+        [Indent]
         _Metallic ("Metallic", Range(0, 1)) = 0.8
         [TextureSingleLine]
         [TextureKeyword(_ROUGHNESS_MAP)]
@@ -288,6 +289,10 @@
 
         // ------------------------ Internal
         [HideInInspector] _PerObjectShadowCasterID("Per Object Shadow Caster ID", Float) = -1
+        [HideInInspector] _HeadCenterWS ("Head Center WS", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _HeadRightWS ("Head Right WS", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _HeadUpWS ("Head Up WS", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _HeadForwardWS ("Head Forward WS", Vector) = (0, 0, 0, 0)
 
         // ------------------------ Region ID
         _RegionCount ("Region Count", Integer) = 1
@@ -361,6 +366,10 @@
             UNITY_DEFINE_INSTANCED_PROP(float, _TangentShiftOffset)
 
             UNITY_DEFINE_INSTANCED_PROP(float, _PerObjectShadowCasterID)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _HeadCenterWS)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _HeadRightWS)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _HeadUpWS)
+            UNITY_DEFINE_INSTANCED_PROP(float4, _HeadForwardWS)
             UNITY_DEFINE_INSTANCED_PROP(float, _ReceiveShadows)
 
             UNITY_DEFINE_INSTANCED_PROP(int, _RegionCount)
@@ -369,6 +378,7 @@
 
         // --- post-CBUFFER Interface (dependency-bearing) ---
         #include "Packages/com.arctoon.rendering.universal/Shaders/Interface/SurfaceInterface.hlsl"
+        #include "Packages/com.arctoon.rendering.universal/Shaders/Interface/HeadSpaceInterface.hlsl"
         #include "Packages/com.arctoon.rendering.universal/Shaders/Interface/OutlineInterface.hlsl"
         #include "Packages/com.arctoon.rendering.universal/Shaders/Interface/SpecularInterface.hlsl"
         #include "Packages/com.arctoon.rendering.universal/Shaders/Interface/RimLightInterface.hlsl"
@@ -542,6 +552,34 @@
             ENDHLSL
         }
 
+        Pass
+        {
+            Name "Toon Debug View"
+            Tags
+            {
+                "LightMode" = "DebugView"
+            }
+            Blend One Zero
+            ZWrite On
+            ZTest LEqual
+            Cull [_Cull]
+
+            HLSLPROGRAM
+            #pragma target 4.5
+
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ LOD_FADE_CROSSFADE
+
+            #pragma shader_feature _NORMAL_MAP
+            #pragma shader_feature _CLIPPING
+            #pragma shader_feature_local _ _REGION_ID_TEXTURE _REGION_ID_VERTEX_COLOR
+
+            #include "Packages/com.arctoon.rendering.universal/Shaders/Debug/DebugViewPass.hlsl"
+
+            #pragma vertex ForwardCoreVertex
+            #pragma fragment DebugViewFragment
+            ENDHLSL
+        }
     }
 
     CustomEditor "ArcToon.Rendering.Universal.Editor.ShaderGUI.ArcToonBaseShaderGUI"

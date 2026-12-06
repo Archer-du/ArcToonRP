@@ -18,6 +18,7 @@ namespace ArcToon.Rendering.Universal
         private ForwardCorePass m_ForwardCorePass;
         private GeometryOutlinePass m_OutlinePass;
         private TransparentPass m_TransparentPass;
+        private DebugViewPass m_DebugViewPass;
 
         public PerObjectShadowSettings PerObjectShadowSettings => m_PerObjectShadowSettings;
 
@@ -33,6 +34,9 @@ namespace ArcToon.Rendering.Universal
             m_ForwardCorePass = new ForwardCorePass();
             m_OutlinePass = new GeometryOutlinePass();
             m_TransparentPass = new TransparentPass();
+            m_DebugViewPass = new DebugViewPass();
+
+            DebugViewManager.Initialize();
 
             RenderPipelineManager.beginContextRendering -= OnBeginContextRendering;
             RenderPipelineManager.beginContextRendering += OnBeginContextRendering;
@@ -40,6 +44,11 @@ namespace ArcToon.Rendering.Universal
 
         private void OnBeginContextRendering(ScriptableRenderContext context, List<Camera> cameras)
         {
+            if (isActive)
+            {
+                CharacterRenderContextManager.SyncAllContexts();
+            }
+
             if (m_PerObjectShadowSettings == null)
             {
                 return;
@@ -53,6 +62,14 @@ namespace ArcToon.Rendering.Universal
 
         public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
         {
+            CameraType cameraType = renderingData.cameraData.cameraType;
+            bool isDebugCamera = cameraType == CameraType.Game || cameraType == CameraType.SceneView;
+            if (isDebugCamera && DebugViewManager.IsActive)
+            {
+                renderer.EnqueuePass(m_DebugViewPass);
+                return;
+            }
+
             renderer.EnqueuePass(m_DirectionalLightPass);
             renderer.EnqueuePass(m_MainLightShadowSplitPass);
             renderer.EnqueuePass(m_PerObjectShadowPass);
@@ -69,7 +86,9 @@ namespace ArcToon.Rendering.Universal
             {
                 RenderPipelineManager.beginContextRendering -= OnBeginContextRendering;
                 PerObjectShadowCasterManager.SyncCharacterLayers(false, false, 0u);
+                DebugViewManager.Cleanup();
                 m_TransparentPass?.Dispose();
+                m_DebugViewPass?.Dispose();
             }
         }
     }

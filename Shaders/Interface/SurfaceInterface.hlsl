@@ -5,7 +5,7 @@
 // so it MUST be included after the shader's UnityPerMaterial block.
 // Requires: SurfaceSampling.hlsl (INPUT_PROP, _BaseMap, SampleAlbedo), Common.hlsl (Fragment.hlsl provides InputConfig).
 
-TEXTURE2D(_NormalMap);
+TEXTURE2D(_NormalMap); SAMPLER(sampler_NormalMap);
 TEXTURE2D(_EmissionMap);
 TEXTURE2D(_MetallicMap);
 TEXTURE2D(_RoughnessMap);
@@ -28,7 +28,7 @@ float4 GetAlbedo(float2 baseUV)
 
 float3 GetNormalTS(InputConfig input)
 {
-    float4 packedNormal = SAMPLE_TEXTURE2D(_NormalMap, sampler_BaseMap, input.baseUV);
+    float4 packedNormal = SAMPLE_TEXTURE2D(_NormalMap, sampler_NormalMap, input.baseUV);
     float scale = INPUT_PROP(_NormalScale);
     return DecodeNormal(packedNormal, scale);
 }

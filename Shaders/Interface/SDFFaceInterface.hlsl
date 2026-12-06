@@ -2,20 +2,11 @@
 #define ARCTOON_SDF_FACE_INTERFACE_INCLUDED
 
 // Interface tier: SDF face-lighting map sampling + nose-specular getters.
-// Reads the per-material CBUFFER; include after the shader's CBUFFER.
-// Requires: SurfaceSampling.hlsl (INPUT_PROP).
+// Reads the per-material CBUFFER and per-character head frame; include after the shader's CBUFFER
+// and HeadSpaceInterface.hlsl.
+// Requires: SurfaceSampling.hlsl (INPUT_PROP), HeadSpaceInterface.hlsl.
 
 TEXTURE2D(_LightMapSDF); SAMPLER(sampler_LightMapSDF);
-
-float3 GetFaceDirectionOS()
-{
-    return INPUT_PROP(_FaceVector).xyz;
-}
-
-float4 GetFacePositionOS()
-{
-    return float4(0, 0, 0, 1);
-}
 
 float SampleSDFLightMap(float2 faceUV)
 {
@@ -80,16 +71,16 @@ bool GetSDFLightMapRegionEnabled(int regionIndex)
 float3 GF2FaceSpecularStrength(Surface surface, Light light)
 {
     if (!light.isMainLight) return 0.0;
-    float3 faceDirectionWS = mul((float3x3)GetObjectToWorldMatrix(), GetFaceDirectionOS());
-    float3 facePositionWS = mul(GetObjectToWorldMatrix(), GetFacePositionOS()).xyz;
-    float3 faceDirHWS = SafeNormalize(float3(faceDirectionWS.x, 0.0, faceDirectionWS.z));
-    float3 lightDirHWS = SafeNormalize(float3(light.directionWS.x, 0.0, light.directionWS.z));
-    float3 viewDirWS = SafeNormalize(_WorldSpaceCameraPos - facePositionWS);
-    float3 viewDirHWS = SafeNormalize(float3(viewDirWS.x, 0.0, viewDirWS.z));
-    float3 halfVecHWS = SafeNormalize(viewDirHWS + lightDirHWS);
-    float HdotN = dot(halfVecHWS, faceDirHWS);
+    float3 headForwardWS = GetHeadForwardWS();
+    float3 headRightWS = GetHeadRightWS();
+    float3 headCenterWS = GetHeadCenterWS();
+    float3 lightDirH = SafeNormalize(float3(dot(light.directionWS, headRightWS), 0.0, dot(light.directionWS, headForwardWS)));
+    float3 viewDirWS = SafeNormalize(_WorldSpaceCameraPos - headCenterWS);
+    float3 viewDirH = SafeNormalize(float3(dot(viewDirWS, headRightWS), 0.0, dot(viewDirWS, headForwardWS)));
+    float3 halfVecH = SafeNormalize(viewDirH + lightDirH);
+    float HdotN = halfVecH.z;
     float clipCenter = clamp(-1.7071 * 1.5 * (HdotN - 1.0), 0.001, 0.999);
-    float flipSign = cross(halfVecHWS, faceDirHWS).y;
+    float flipSign = -halfVecH.x;
     float2 faceUV = surface.GetUV(INPUT_PROP(_LightMapSDFUV));
     if (flipSign > 0.0f)
     {
@@ -117,11 +108,11 @@ struct FaceSDFSample
 
 FaceSDFSample SampleFaceSDF(Surface surface, Light light)
 {
-    float3 faceDirectionWS = mul((float3x3)GetObjectToWorldMatrix(), GetFaceDirectionOS());
-    float3 faceDirHWS = SafeNormalize(float3(faceDirectionWS.x, 0.0, faceDirectionWS.z));
-    float3 lightDirHWS = SafeNormalize(float3(light.directionWS.x, 0.0, light.directionWS.z));
-    float FdotL = dot(faceDirHWS, lightDirHWS);
-    float flipSign = cross(faceDirHWS, lightDirHWS).y;
+    float3 headForwardWS = GetHeadForwardWS();
+    float3 headRightWS = GetHeadRightWS();
+    float3 lightDirH = SafeNormalize(float3(dot(light.directionWS, headRightWS), 0.0, dot(light.directionWS, headForwardWS)));
+    float FdotL = lightDirH.z;
+    float flipSign = lightDirH.x;
     float2 faceUV = surface.GetUV(INPUT_PROP(_LightMapSDFUV));
     if (flipSign > 0.0f)
     {

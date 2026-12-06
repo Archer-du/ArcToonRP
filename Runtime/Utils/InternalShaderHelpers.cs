@@ -46,6 +46,11 @@ namespace ArcToon.Utils
             public static readonly int PeelingLayerIndex = ShaderPropertyID();
             public static readonly int OpaqueDepthBuffer = ShaderPropertyID();
             public static readonly int DualDepthBufferRef = ShaderPropertyID();
+            public static readonly int HeadCenterWS = ShaderPropertyID();
+            public static readonly int HeadRightWS = ShaderPropertyID();
+            public static readonly int HeadUpWS = ShaderPropertyID();
+            public static readonly int HeadForwardWS = ShaderPropertyID();
+            public static readonly int DebugViewMode = ShaderPropertyID();
         }
 
         public static class TagId
@@ -65,6 +70,7 @@ namespace ArcToon.Utils
             public static readonly ShaderTagId ForwardTransparentFrontFace = ShaderTagId();
             public static readonly ShaderTagId ForwardTransparentWeightedAverage = ShaderTagId();
             public static readonly ShaderTagId ForwardTransparentDepthPeeling = ShaderTagId();
+            public static readonly ShaderTagId DebugView = ShaderTagId();
 
             private static ShaderTagId[] CreateForwardAdditivePasses()
             {

@@ -23,24 +23,9 @@ struct Surface
     int receiveShadows;
     int regionIndex;
 
-    float3 GetSphereNormalWS()
-    {
-        float3 sphereNormalWS = normalize(positionWS - GetObjectCenterWorldPosition());
-        return sphereNormalWS;
-    }
-
     float2 GetUV(int uvSet)
     {
         return uvSet == 0 ? UV.xy : UV.zw;
-    }
-
-    float3 GetGISampleNormalWS()
-    {
-        float3 SampleGINormalWS = normalWS;
-        #if defined(_SDF_LIGHT_MAP)
-        SampleGINormalWS = GetSphereNormalWS();
-        #endif
-        return SampleGINormalWS;
     }
 };
 
