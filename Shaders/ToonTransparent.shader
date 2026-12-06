@@ -567,6 +567,8 @@ Shader "ArcToon/ToonTransparent"
         UsePass "ArcToon/ToonBase/TOON SHADOW CASTER"
 
         UsePass "ArcToon/ToonBase/TOON META"
+
+        UsePass "ArcToon/ToonBase/TOON DEBUG VIEW"
     }
     CustomEditor "ArcToon.Rendering.Universal.Editor.ShaderGUI.ArcToonBaseShaderGUI"
 }

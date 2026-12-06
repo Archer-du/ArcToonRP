@@ -522,6 +522,37 @@ Shader "ArcToon/ToonFace"
         UsePass "ArcToon/ToonBase/TOON SHADOW CASTER"
 
         UsePass "ArcToon/ToonBase/TOON META"
+
+        Pass
+        {
+            Name "Toon Face Debug View"
+            Tags
+            {
+                "LightMode" = "DebugView"
+            }
+            Blend One Zero
+            ZWrite On
+            ZTest LEqual
+            Cull [_Cull]
+
+            HLSLPROGRAM
+            #pragma target 4.5
+
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ LOD_FADE_CROSSFADE
+
+            #pragma shader_feature _NORMAL_MAP
+            #pragma shader_feature _CLIPPING
+            #pragma shader_feature_local _FACE_PROXY_ELLIPSOID
+            #pragma shader_feature_local _FACE_PROXY_MASK
+            #pragma shader_feature_local _ _REGION_ID_TEXTURE _REGION_ID_VERTEX_COLOR
+
+            #include "Packages/com.arctoon.rendering.universal/Shaders/Debug/DebugViewPass.hlsl"
+
+            #pragma vertex ForwardCoreVertex
+            #pragma fragment DebugViewFragment
+            ENDHLSL
+        }
     }
 
     CustomEditor "ArcToon.Rendering.Universal.Editor.ShaderGUI.ArcToonBaseShaderGUI"

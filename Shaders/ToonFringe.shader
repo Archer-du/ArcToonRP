@@ -523,6 +523,8 @@ Shader "ArcToon/ToonFringe"
             #pragma fragment FringeShadowDepthPassFragment
             ENDHLSL
         }
+
+        UsePass "ArcToon/ToonBase/TOON DEBUG VIEW"
     }
     
     CustomEditor "ArcToon.Rendering.Universal.Editor.ShaderGUI.ArcToonBaseShaderGUI"
