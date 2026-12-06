@@ -69,13 +69,13 @@ The package provides the following shaders under the `ArcToon/` menu:
 
 ## Features
 
-- **Forward Core Rendering**: Custom `ForwardCore` LightMode pass supporting up to 4 directional lights (URP main light at index 0 with real-time shadows).
+- **Forward Core Rendering**: Custom `ForwardCore` LightMode pass driven by the URP main directional light with real-time shadows and URP `_LIGHT_LAYERS` filtering.
 - **Character Render Context & Face Proxy Normal**: Unified per-character head bone basis driving procedural ellipsoid face proxy normals (with mask texture UV/channel selection and multi-region gating), head-space SDF face lighting, and head-space hair parallax specular.
 - **Per-Object Shadow**: Tightly fitted per-character shadow atlas (`_PerObjectShadowAtlas`) separated from environment shadows, with per-material 4-mode shadow reception (`Off`, `All`, `Scene Only`, `Self Only`) and automatic fallback to main light CSM.
 - **Stencil Mask & Fringe Shadow**: Depth/stencil prepass and stencil mask output for eyelash/pupil eye-through and hair fringe shadow projection onto the face.
 - **Geometry Outline**: Dedicated `GeometryOutline` pass rendered after the forward pass.
 - **Order-Independent Transparency (OIT)**: Weighted Average and Depth Peeling modes with transparent depth pre-write and transparent outline support.
-- **Rendering Debugger Integration**: `DebugView` RenderGraph pass running after post-processing (exposed under **Window > Analysis > Rendering Debugger > ArcToon** in Editor and Development builds) supporting `GeometryNormalWS`, `ShadingNormalWS`, `FaceProxyWeight`, `RegionID` (with on-screen and panel color legends), and `VertexColor` channels.
+- **Rendering Debugger Integration**: `DebugView` RenderGraph pass running after post-processing (exposed under **Window > Analysis > Rendering Debugger > ArcToon** in Editor and Development builds) supporting `GeometryNormalWS`, `ShadingNormalWS`, `FaceProxyWeight`, `RegionID` (with on-screen and panel color legends), `VertexColor` channels, and Forward+ additional light diagnostics (`AdditionalLightCount`, `AdditionalLightDiffuse`).
 - **Declarative ShaderGUI**: Composable ShaderLab attribute-driven material inspector supporting groups, sections, toggle groups, edit conditions, keyword sync, and multi-region editing. See [Documentation~/ShaderGUI.md](Documentation~/ShaderGUI.md).
 
 ## Global Illumination
@@ -105,7 +105,7 @@ After importing the sample:
 This `0.1.0-preview.2` release has the following known limitations:
 
 - Point and spot lights are not yet integrated into toon shading.
-- Only the URP main directional light (index 0) casts real-time shadows.
+- Only the URP main directional light currently drives stylized toon shading and shadows.
 - Custom post-processing (custom Bloom, Color Grading, TAA) is not included; use URP built-in Volume overrides.
 - XR stereo rendering is not yet supported.
 
